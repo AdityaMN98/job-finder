@@ -1,0 +1,343 @@
+{
+  "_help": "Add a job API by adding an entry. scope: country-keyword (default) | keyword | global. Template placeholders: {q} {qraw} {country} {c.<key>} {page} {page0} {offset} {days} {env.NAME}. map values: 'a.b|c.d' = first non-empty path, '{x} {y}' = template, '=text' = literal, arrays: 'tags[].name'.",
+  "sources": [
+    {
+      "name": "MyCareersFuture (govt)",
+      "countries": [
+        "Singapore"
+      ],
+      "request": {
+        "url": "https://api.mycareersfuture.gov.sg/v2/jobs?search={q}&limit=100&page=0&sortBy=new_posting_date"
+      },
+      "results": "results",
+      "map": {
+        "title": "title",
+        "company": "postedCompany.name",
+        "location": "=Singapore",
+        "url": "metadata.jobDetailsUrl|https://www.mycareersfuture.gov.sg/job/{uuid}",
+        "posted": "metadata.newPostingDate|metadata.createdAt",
+        "description": "description",
+        "expMin": "minimumYearsExperience",
+        "source": "=MyCareersFuture (govt)",
+        "direct": true
+      }
+    },
+    {
+      "name": "Platsbanken (govt)",
+      "countries": [
+        "Sweden"
+      ],
+      "request": {
+        "url": "https://jobsearch.api.jobtechdev.se/search?q={q}&limit=100&sort=pubdate-desc"
+      },
+      "results": "hits",
+      "map": {
+        "title": "headline",
+        "company": "employer.name",
+        "location": "workplace_address.municipality|=Sweden",
+        "url": "webpage_url",
+        "posted": "publication_date",
+        "description": "description.text",
+        "source": "=Platsbanken (govt)",
+        "direct": true
+      }
+    },
+    {
+      "name": "Duunitori",
+      "countries": [
+        "Finland"
+      ],
+      "request": {
+        "url": "https://duunitori.fi/api/v1/jobentries?search={q}&format=json"
+      },
+      "results": "results",
+      "map": {
+        "title": "heading",
+        "company": "company_name",
+        "location": "municipality_name|=Finland",
+        "url": "https://duunitori.fi/tyopaikat/tyo/{slug}",
+        "posted": "date_posted",
+        "description": "descr",
+        "source": "=Duunitori"
+      }
+    },
+    {
+      "name": "Hirist",
+      "countries": [
+        "India"
+      ],
+      "pages": 2,
+      "delayMs": 800,
+      "keywordsFrom": "coreKeywords",
+      "request": {
+        "url": "https://gladiator.hirist.tech/job/search?query={q}&page={page0}"
+      },
+      "results": "data",
+      "map": {
+        "title": "title",
+        "company": "companyData.companyName",
+        "location": "locations[].name|=India",
+        "url": "jobDetailUrl",
+        "posted": "createdTimeMs",
+        "description": "tags[].name",
+        "expMin": "min",
+        "expMax": "max",
+        "source": "=Hirist"
+      }
+    },
+    {
+      "name": "Amazon jobs",
+      "requireCountryKey": "iso3",
+      "keywordsFrom": "coreKeywords",
+      "pageSize": 50,
+      "delayMs": 500,
+      "request": {
+        "url": "https://www.amazon.jobs/en/search.json?base_query={q}&result_limit=50&offset={offset}&sort=recent&normalized_country_code[]={c.iso3}"
+      },
+      "results": "jobs",
+      "map": {
+        "title": "title",
+        "company": "company_name",
+        "location": "location",
+        "url": "https://www.amazon.jobs{job_path}",
+        "posted": "posted_date",
+        "description": "{description} {basic_qualifications} {preferred_qualifications}",
+        "source": "=Amazon jobs",
+        "direct": true
+      }
+    },
+    {
+      "name": "Adzuna",
+      "requireCountryKey": "adzuna",
+      "requireEnv": [
+        "ADZUNA_APP_ID",
+        "ADZUNA_APP_KEY"
+      ],
+      "keywordsFrom": "coreKeywords",
+      "request": {
+        "url": "https://api.adzuna.com/v1/api/jobs/{c.adzuna}/search/1?app_id={env.ADZUNA_APP_ID}&app_key={env.ADZUNA_APP_KEY}&results_per_page=50&what={q}&max_days_old={days}&sort_by=date"
+      },
+      "results": "results",
+      "map": {
+        "title": "title",
+        "company": "company.display_name",
+        "location": "location.display_name",
+        "url": "redirect_url",
+        "posted": "created",
+        "description": "description",
+        "source": "=Adzuna"
+      }
+    },
+    {
+      "name": "Reed",
+      "countries": [
+        "UK"
+      ],
+      "requireEnv": [
+        "REED_KEY"
+      ],
+      "request": {
+        "url": "https://www.reed.co.uk/api/1.0/search?keywords={q}&resultsToTake=100",
+        "basicAuthEnv": "REED_KEY"
+      },
+      "results": "results",
+      "map": {
+        "title": "jobTitle",
+        "company": "employerName",
+        "location": "locationName",
+        "url": "jobUrl",
+        "posted": "date",
+        "description": "jobDescription",
+        "source": "=Reed"
+      }
+    },
+    {
+      "name": "JSearch (Google Jobs: LinkedIn/Indeed/Glassdoor)",
+      "requireEnv": [
+        "JSEARCH_KEY"
+      ],
+      "keywordsFrom": "jsearchKeywords",
+      "request": {
+        "url": "https://jsearch.p.rapidapi.com/search-v2?query={q}%20in%20{country}&country={c.jsearch}&date_posted=week&num_pages=1",
+        "headers": {
+          "X-RapidAPI-Key": "{env.JSEARCH_KEY}",
+          "X-RapidAPI-Host": "jsearch.p.rapidapi.com"
+        }
+      },
+      "results": "data.jobs",
+      "map": {
+        "title": "job_title",
+        "company": "employer_name",
+        "location": "{job_city}, {job_country}|job_country",
+        "url": "job_apply_link",
+        "posted": "job_posted_at_datetime_utc",
+        "description": "job_description",
+        "expMinMonths": "job_required_experience.required_experience_in_months",
+        "source": "JSearch/{job_publisher}"
+      },
+      "countries": [
+        "UAE",
+        "Luxembourg",
+        "Finland"
+      ],
+      "note": "free plan ~200 req/month: only the 3 countries no free source covers, 2 keywords = 6 calls/day"
+    },
+    {
+      "name": "Jooble",
+      "requireEnv": [
+        "JOOBLE_KEY"
+      ],
+      "keywordsFrom": "coreKeywords",
+      "note": "needs a free key from jooble.org/api/about; untested",
+      "request": {
+        "method": "POST",
+        "url": "https://jooble.org/api/{env.JOOBLE_KEY}",
+        "body": {
+          "keywords": "{q}",
+          "location": "{country}"
+        }
+      },
+      "results": "jobs",
+      "map": {
+        "title": "title",
+        "company": "company",
+        "location": "location",
+        "url": "link",
+        "posted": "updated",
+        "description": "snippet",
+        "source": "=Jooble"
+      }
+    },
+    {
+      "name": "Himalayas (remote)",
+      "scope": "keyword",
+      "keywordsFrom": "coreKeywords",
+      "country": "detect",
+      "request": {
+        "url": "https://himalayas.app/jobs/api/search?q={q}&sort=recent"
+      },
+      "results": "jobs",
+      "map": {
+        "title": "title",
+        "company": "companyName",
+        "location": "locationRestrictions[]",
+        "url": "applicationLink|guid",
+        "posted": "pubDate",
+        "description": "description",
+        "source": "=Himalayas (remote)"
+      }
+    },
+    {
+      "name": "Remotive (remote)",
+      "scope": "keyword",
+      "keywordsFrom": "coreKeywords",
+      "country": "detect",
+      "request": {
+        "url": "https://remotive.com/api/remote-jobs?search={q}&limit=100"
+      },
+      "results": "jobs",
+      "map": {
+        "title": "title",
+        "company": "company_name",
+        "location": "candidate_required_location",
+        "url": "url",
+        "posted": "publication_date",
+        "description": "description",
+        "source": "=Remotive (remote)"
+      }
+    },
+    {
+      "name": "Jobicy (remote)",
+      "scope": "keyword",
+      "keywordsFrom": "coreKeywords",
+      "country": "detect",
+      "request": {
+        "url": "https://jobicy.com/api/v2/remote-jobs?count=50&tag={q}"
+      },
+      "results": "jobs",
+      "map": {
+        "title": "jobTitle",
+        "company": "companyName",
+        "location": "jobGeo",
+        "url": "url",
+        "posted": "pubDate",
+        "description": "jobDescription|jobExcerpt",
+        "source": "=Jobicy (remote)"
+      }
+    },
+    {
+      "name": "RemoteOK",
+      "scope": "global",
+      "country": "detect",
+      "request": {
+        "url": "https://remoteok.com/api"
+      },
+      "results": "",
+      "map": {
+        "title": "position",
+        "company": "company",
+        "location": "location",
+        "url": "url",
+        "posted": "date",
+        "description": "description",
+        "source": "=RemoteOK"
+      }
+    },
+    {
+      "name": "Arbeitnow (Europe)",
+      "scope": "global",
+      "country": "detect",
+      "remote": false,
+      "pages": 2,
+      "request": {
+        "url": "https://www.arbeitnow.com/api/job-board-api?page={page}"
+      },
+      "results": "data",
+      "map": {
+        "title": "title",
+        "company": "company_name",
+        "location": "location",
+        "url": "url",
+        "posted": "created_at",
+        "description": "description",
+        "source": "=Arbeitnow"
+      }
+    },
+    {
+      "name": "Indeed",
+      "type": "browser",
+      "extractor": "indeed",
+      "requireCountryKey": "indeed",
+      "keywordsFrom": "coreKeywords",
+      "pages": 1,
+      "pageSize": 10,
+      "url": "https://{c.indeed}.indeed.com/jobs?q={q}&fromage=3&sort=date",
+      "note": "real Chrome window; Cloudflare check can block some runs"
+    },
+    {
+      "name": "Wellfound",
+      "type": "browser",
+      "extractor": "wellfound",
+      "requireCountryKey": "wellfound",
+      "keywordsFrom": "coreKeywords",
+      "pages": 1,
+      "url": "https://wellfound.com/role/l/{kslug}/{c.wellfound}"
+    },
+    {
+      "name": "Instahyre",
+      "type": "browser",
+      "extractor": "instahyre",
+      "scope": "global",
+      "countries": [
+        "India"
+      ],
+      "country": "India",
+      "pages": 2,
+      "urls": [
+        "https://www.instahyre.com/machine-learning-jobs/?page={page}",
+        "https://www.instahyre.com/generative-ai-jobs/?page={page}",
+        "https://www.instahyre.com/nlp-jobs/?page={page}"
+      ]
+    }
+  ]
+}

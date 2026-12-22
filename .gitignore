@@ -1,0 +1,13 @@
+# secrets and personal data - never commit
+.env
+data/chrome-profile/
+data/tracker.json
+data/tracker-backup.xlsx
+data/seen-jobs*.json
+data/imported.json
+data/sponsors-cache.json
+output/
+run.log
+node_modules/
+*.log
+.github/

@@ -1,0 +1,42 @@
+{
+  "_help": "Your matching rules. Edit freely. Built from your CV: ~1.7 years as AI/ML Engineer + MS in Data Science.",
+  "yearsExperience": 1.7,
+  "maxYearsRequired": 4,
+  "domesticCountries": ["India"],
+  "dropIfPhDRequired": true,
+  "seniorTitleDrop": ["principal", "staff", "director", "vp", "vice president", "head of", "distinguished", "chief", "fellow"],
+  "seniorTitleSoft": ["senior", "sr", "lead", "manager"],
+  "strongTitle": ["machine learning", "\\bml\\b", "\\bai\\b", "\\bllm", "\\bnlp\\b", "generative", "applied scien", "research scien", "research engineer", "data scien", "computer vision", "mlops", "deep learning"],
+  "noSponsorPatterns": [
+    "no (visa )?sponsorship", "not (be )?(able|willing|in a position) to sponsor", "unable to (offer |provide )?(visa )?sponsor", "without (the need for )?(visa )?sponsorship",
+    "(do|does) not (offer|provide) (visa )?sponsorship", "sponsorship (is )?not (available|offered|provided)", "must (already )?(have|hold|possess|be eligible)[^.]{0,40}(right|legal|valid|authori[sz]ation|permit)[^.]{0,30}work",
+    "(authori[sz]ed|eligible|entitled|permitted) to work (in|within)", "right to work in", "citizens? (only|required)", "security clearance", "us persons? only", "must be a (us|u\\.s\\.|uk|british) citizen"
+  ],
+  "yesSponsorPatterns": ["visa sponsorship (is )?(available|provided|offered|support)", "we (can |will )?sponsor", "sponsorship (is )?available", "relocation (support|assistance|package|bonus|allowance)", "relocation provided"],
+  "minScoreMain": 35,
+  "minScoreMaybe": 15,
+  "skills": [
+    { "name": "Python", "w": 2, "re": "\\bpython\\b" },
+    { "name": "PyTorch", "w": 3, "re": "pytorch" },
+    { "name": "LLMs", "w": 3, "re": "\\bllms?\\b|large language model" },
+    { "name": "RAG", "w": 3, "re": "\\brag\\b|retrieval[- ]augmented" },
+    { "name": "LangChain/LangGraph", "w": 3, "re": "langchain|langgraph|llamaindex|llama[- ]index" },
+    { "name": "Agents", "w": 3, "re": "\\bagentic\\b|ai agents?|multi[- ]agent|autonomous agents?" },
+    { "name": "Fine-tuning", "w": 3, "re": "fine[- ]?tun|\\blora\\b|qlora|\\bpeft\\b|rlhf" },
+    { "name": "Vector DB", "w": 3, "re": "vector (database|db|store|search)|qdrant|chroma|pinecone|weaviate|pgvector|faiss|milvus" },
+    { "name": "NLP", "w": 2, "re": "\\bnlp\\b|natural language" },
+    { "name": "Generative AI", "w": 2, "re": "generative ai|gen ?ai|\\bgenai\\b" },
+    { "name": "HuggingFace/Transformers", "w": 2, "re": "hugging ?face|transformers" },
+    { "name": "Deep learning", "w": 2, "re": "deep learning|neural network" },
+    { "name": "MLOps", "w": 2, "re": "mlops|kubeflow|mlflow|kserve|model (serving|deployment)|sagemaker|\\bvllm\\b|\\bonnx\\b|torchserve" },
+    { "name": "FastAPI/REST", "w": 1, "re": "fastapi|rest(ful)? api" },
+    { "name": "Docker/Kubernetes", "w": 1, "re": "docker|kubernetes|\\bk8s\\b" },
+    { "name": "AWS", "w": 1, "re": "\\baws\\b|amazon web services" },
+    { "name": "Graph/GNN", "w": 2, "re": "graph neural|\\bgnn\\b|graphsage|neo4j|knowledge graph" },
+    { "name": "Recommendation", "w": 2, "re": "recommend(er|ation)" },
+    { "name": "Computer vision", "w": 2, "re": "computer vision|yolo|object detection|image (recognition|classification)" },
+    { "name": "LLM evaluation", "w": 2, "re": "llm eval|ragas|prompt engineering|evals?\\b" },
+    { "name": "SQL", "w": 1, "re": "\\bsql\\b|postgres" },
+    { "name": "Spark/Airflow", "w": 1, "re": "\\bspark\\b|airflow" }
+  ]
+}
